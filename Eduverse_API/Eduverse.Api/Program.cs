@@ -1,22 +1,28 @@
 ﻿
-using System.Text;
+using CloudinaryDotNet;
 using Eduverse.Api.Hubs;
+using Eduverse.IRepository.Common;
+using Eduverse.IRepository.DanhSachYeuThich;
+using Eduverse.IRepository.KhoaHocRepository;
+using Eduverse.IService.Common;
+using Eduverse.IService.ChungChiService;
+using Eduverse.IService.DanhSachYeuThichService;
 using Eduverse.Model;
 using Eduverse.Model.Entities;
 using Eduverse.Repository.AuthRepository;
 using Eduverse.Service.AuthService;
+using Eduverse.Service.ChungChiService;
+using Eduverse.Service.CloudinaryService;
+using Eduverse.Service.CloudinaryService.Dto;
 using Eduverse.Service.Core.Mapper;
+using Eduverse.Service.DanhSachYeuThichService;
+using Eduverse.Service.EmailService;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using Eduverse.Service.EmailService;
-using Eduverse.IRepository.Common;
-using Eduverse.IService.Common;
-using CloudinaryDotNet;
-using Eduverse.Service.CloudinaryService.Dto;
-using Eduverse.Service.CloudinaryService;
+using System.Text;
 
 namespace Eduverse.Api
 {
@@ -50,9 +56,18 @@ namespace Eduverse.Api
             builder.Services.AddScoped<IAuthRepository, AuthRepository>();
             builder.Services.AddScoped<IAuthService, AuthService>();
             builder.Services.AddDependencyInjection();
+            builder.Services.AddScoped<IDanhSachYeuThichRepository, DanhSachYeuThichRepository>();
+            builder.Services.AddScoped<IKhoaHocRepository, KhoaHocRepository>();
+            builder.Services.AddScoped<IDanhSachYeuThichService, DanhSachYeuThichService>();
+            builder.Services.AddScoped<Eduverse.IRepository.AppUser.IAppUserRepository, Eduverse.IRepository.AppUser.AppUserRepository>();
+            builder.Services.AddScoped<Eduverse.IRepository.ChungChi.IChungChiRepository, Eduverse.IRepository.ChungChi.ChungChiRepository>();
+            builder.Services.AddScoped<Eduverse.IRepository.DangKyKhoaHoc.IDangKyKhoaHocRepository, Eduverse.IRepository.DangKyKhoaHoc.DangKyKhoaHocRepository>();
+            builder.Services.AddScoped<IChungChiService, ChungChiService>();
+            builder.Services.AddScoped<Eduverse.IRepository.KhoaHocRepository.IKhoaHocRepository, Eduverse.IRepository.KhoaHocRepository.KhoaHocRepository>();
             builder.Services.AddHttpContextAccessor();
             builder.Services.AddSignalR();
             builder.Services.AddSwaggerGen();
+            builder.Services.AddScoped<IMapper, Mapper>();
 
             var cloudinarySettings = builder.Configuration.GetSection("Cloudinary");
 
@@ -223,6 +238,7 @@ namespace Eduverse.Api
                 var impl = repositoryTypes.FirstOrDefault(c => c.IsClass && intf.Name.Substring(1) == c.Name);
                 if (impl != null) services.AddScoped(intf, impl);
             }
+            services.AddScoped<IDanhSachYeuThichService, DanhSachYeuThichService>();
 
             services.AddScoped(typeof(IService<>), typeof(Service<>));
             var serviceTypes = typeof(IService<>).Assembly.GetTypes()

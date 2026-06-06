@@ -19,15 +19,11 @@
     <Folder Include="BaiGiangService\Request\" />
     <Folder Include="ChiTietLamBaiKiemTraService\Dto\" />
     <Folder Include="ChiTietLamBaiKiemTraService\Request\" />
-    <Folder Include="ChungChiService\Dto\" />
-    <Folder Include="ChungChiService\Request\" />
     <Folder Include="CloudinaryService\Request\" />
     <Folder Include="DanhGiaService\Dto\" />
     <Folder Include="DanhGiaService\Request\" />
     <Folder Include="DanhMucService\Dto\" />
     <Folder Include="DanhMucService\Request\" />
-    <Folder Include="DanhSachYeuThichService\Dto\" />
-    <Folder Include="DanhSachYeuThichService\Request\" />
     <Folder Include="DapAnService\Dto\" />
     <Folder Include="DapAnService\Request\" />
     <Folder Include="DapAn_NguoiDungService\Dto\" />
@@ -56,6 +52,8 @@
     <Folder Include="LienKetService\Request\" />
     <Folder Include="LoaiThongBaoService\Dto\" />
     <Folder Include="LoaiThongBaoService\Request\" />
+    <Folder Include="NewFolder1\" />
+    <Folder Include="NewFolder\" />
     <Folder Include="NganHangService\Dto\" />
     <Folder Include="NganHangService\Request\" />
     <Folder Include="PhanService\Dto\" />
